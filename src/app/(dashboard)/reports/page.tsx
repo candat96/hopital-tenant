@@ -48,12 +48,12 @@ export default function ReportsPage() {
 
   const handleExport = () => {
     const headers = [
-      "Ten co so",
-      "Benh nhan",
-      "Buoi tap",
-      "Compliance (%)",
+      "Tên cơ sở",
+      "Bệnh nhân",
+      "Buổi tập",
+      "Tỷ lệ tuân thủ (%)",
       "Doanh thu",
-      "Trang thai",
+      "Trạng thái",
     ];
     const rows = sortedTenants.map((t) => [
       t.name,
@@ -70,7 +70,7 @@ export default function ReportsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `bao-cao-tenant-${new Date().toISOString().split("T")[0]}.csv`;
+    a.download = `bao-cao-benh-vien-${new Date().toISOString().split("T")[0]}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -78,21 +78,21 @@ export default function ReportsPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Bao cao tong hop</h1>
+        <h1 className="text-2xl font-bold">Báo cáo tổng hợp</h1>
         <div className="flex gap-2">
           <Select value={period} onValueChange={setPeriod}>
             <SelectTrigger className="w-[140px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="7">7 ngay</SelectItem>
-              <SelectItem value="30">30 ngay</SelectItem>
-              <SelectItem value="90">90 ngay</SelectItem>
+              <SelectItem value="7">7 ngày</SelectItem>
+              <SelectItem value="30">30 ngày</SelectItem>
+              <SelectItem value="90">90 ngày</SelectItem>
             </SelectContent>
           </Select>
           <Button variant="outline" onClick={handleExport}>
             <Download className="mr-2 h-4 w-4" />
-            Xuat CSV
+            Xuất CSV
           </Button>
         </div>
       </div>
@@ -102,7 +102,7 @@ export default function ReportsPage() {
         <Card>
           <CardHeader>
             <CardTitle className="text-base">
-              Tang truong benh nhan toan he thong
+              Tăng trưởng bệnh nhân toàn hệ thống
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -117,7 +117,7 @@ export default function ReportsPage() {
                   dataKey="patientCount"
                   stroke="#0D9488"
                   strokeWidth={2}
-                  name="Benh nhan"
+                  name="Bệnh nhân"
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -126,7 +126,7 @@ export default function ReportsPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Doanh thu theo thang</CardTitle>
+            <CardTitle className="text-base">Doanh thu theo tháng</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={280}>
@@ -158,19 +158,19 @@ export default function ReportsPage() {
       {/* Comparison table */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">So sanh tenant</CardTitle>
+          <CardTitle className="text-base">So sánh bệnh viện</CardTitle>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Ten co so</TableHead>
-                <TableHead className="text-right">Benh nhan</TableHead>
-                <TableHead className="text-right">Buoi tap</TableHead>
-                <TableHead className="text-right">Compliance</TableHead>
-                <TableHead className="text-right">Doanh thu/thang</TableHead>
-                <TableHead>Goi</TableHead>
-                <TableHead>Trang thai</TableHead>
+                <TableHead>Tên cơ sở</TableHead>
+                <TableHead className="text-right">Bệnh nhân</TableHead>
+                <TableHead className="text-right">Buổi tập</TableHead>
+                <TableHead className="text-right">Tỷ lệ tuân thủ</TableHead>
+                <TableHead className="text-right">Doanh thu/tháng</TableHead>
+                <TableHead>Gói</TableHead>
+                <TableHead>Trạng thái</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -215,10 +215,10 @@ export default function ReportsPage() {
                       }
                     >
                       {t.status === "active"
-                        ? "Hoat dong"
+                        ? "Hoạt động"
                         : t.status === "paused"
-                          ? "Tam dung"
-                          : "Dinh chi"}
+                          ? "Tạm dừng"
+                          : "Đình chỉ"}
                     </Badge>
                   </TableCell>
                 </TableRow>

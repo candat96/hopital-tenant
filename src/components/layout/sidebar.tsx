@@ -15,10 +15,10 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
 const navItems = [
-  { title: "Dashboard", href: "/", icon: LayoutDashboard },
-  { title: "Quan ly Tenant", href: "/tenants", icon: Building2 },
-  { title: "Bao cao", href: "/reports", icon: FileText },
-  { title: "Cai dat", href: "/settings", icon: Settings },
+  { title: "Tổng quan", href: "/", icon: LayoutDashboard },
+  { title: "Quản lý bệnh viện", href: "/tenants", icon: Building2 },
+  { title: "Báo cáo", href: "/reports", icon: FileText },
+  { title: "Cài đặt", href: "/settings", icon: Settings },
 ];
 
 interface SidebarProps {
@@ -100,7 +100,7 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
             </div>
             <div className="flex-1 truncate">
               <p className="text-sm font-medium">Hopita Admin</p>
-              <p className="text-xs text-muted-foreground">Quan tri vien</p>
+              <p className="text-xs text-muted-foreground">Quản trị viên</p>
             </div>
           </div>
         </div>

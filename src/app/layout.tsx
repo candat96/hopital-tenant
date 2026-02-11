@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Hopita Tenant Admin",
-  description: "He thong quan tri tenant noi bo Hopita",
+  description: "Hệ thống quản trị bệnh viện nội bộ Hopita",
 };
 
 export default function RootLayout({

@@ -18,6 +18,16 @@ export interface Tenant {
   createdAt: string;
   pausedAt?: string;
   expiresAt?: string;
+  // Thông tin bổ sung
+  taxCode?: string;
+  representative?: string;
+  representativePhone?: string;
+  representativeEmail?: string;
+  website?: string;
+  specialties?: string[];
+  bedCount?: number;
+  licenseNumber?: string;
+  notes?: string;
 }
 
 export interface TenantPlan {

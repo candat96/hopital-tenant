@@ -36,9 +36,9 @@ export default function LoginPage() {
   return (
     <Card className="shadow-xl border-0">
       <CardHeader className="text-center">
-        <CardTitle className="text-2xl">Dang nhap</CardTitle>
+        <CardTitle className="text-2xl">Đăng nhập</CardTitle>
         <CardDescription>
-          Danh cho nhan vien noi bo Hopita
+          Dành cho nhân viên nội bộ Hopita
         </CardDescription>
       </CardHeader>
       <form onSubmit={handleSubmit}>
@@ -56,7 +56,7 @@ export default function LoginPage() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="password">Mat khau</Label>
+            <Label htmlFor="password">Mật khẩu</Label>
             <div className="relative">
               <Input
                 id="password"
@@ -87,14 +87,14 @@ export default function LoginPage() {
               onCheckedChange={(v) => setRemember(v as boolean)}
             />
             <Label htmlFor="remember" className="text-sm font-normal">
-              Ghi nho dang nhap
+              Ghi nhớ đăng nhập
             </Label>
           </div>
         </CardContent>
 
         <CardFooter>
           <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? "Dang xu ly..." : "Dang nhap"}
+            {loading ? "Đang xử lý..." : "Đăng nhập"}
           </Button>
         </CardFooter>
       </form>

@@ -96,26 +96,26 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Cai dat he thong</h1>
+      <h1 className="text-2xl font-bold">Cài đặt hệ thống</h1>
 
       {/* Plans */}
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle className="text-base">Goi dich vu</CardTitle>
+          <CardTitle className="text-base">Gói dịch vụ</CardTitle>
           <Button size="sm" onClick={openAdd}>
             <Plus className="mr-2 h-4 w-4" />
-            Them goi
+            Thêm gói
           </Button>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Ten goi</TableHead>
-                <TableHead className="text-right">Max bac si</TableHead>
-                <TableHead className="text-right">Max benh nhan</TableHead>
-                <TableHead className="text-right">Gia/thang</TableHead>
-                <TableHead>Tinh nang</TableHead>
+                <TableHead>Tên gói</TableHead>
+                <TableHead className="text-right">Tối đa bác sĩ</TableHead>
+                <TableHead className="text-right">Tối đa bệnh nhân</TableHead>
+                <TableHead className="text-right">Giá/tháng</TableHead>
+                <TableHead>Tính năng</TableHead>
                 <TableHead className="w-20"></TableHead>
               </TableRow>
             </TableHeader>
@@ -172,7 +172,7 @@ export default function SettingsPage() {
       {/* Notifications */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Cau hinh thong bao</CardTitle>
+          <CardTitle className="text-base">Cấu hình thông báo</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-center gap-3">
@@ -182,7 +182,7 @@ export default function SettingsPage() {
               onCheckedChange={(v) => setNotifyExpiring(v as boolean)}
             />
             <Label htmlFor="notify-expiring" className="font-normal">
-              Thong bao khi tenant sap het han (truoc 30 ngay)
+              Thông báo khi bệnh viện sắp hết hạn (trước 30 ngày)
             </Label>
           </div>
           <div className="flex items-center gap-3">
@@ -192,7 +192,7 @@ export default function SettingsPage() {
               onCheckedChange={(v) => setNotifyLowUsage(v as boolean)}
             />
             <Label htmlFor="notify-low" className="font-normal">
-              Thong bao khi tenant co ti le su dung thap (&lt;50%)
+              Thông báo khi bệnh viện có tỉ lệ sử dụng thấp (&lt;50%)
             </Label>
           </div>
           <div className="flex items-center gap-3">
@@ -202,7 +202,7 @@ export default function SettingsPage() {
               onCheckedChange={(v) => setNotifyNewTenant(v as boolean)}
             />
             <Label htmlFor="notify-new" className="font-normal">
-              Thong bao khi co tenant dang ky moi
+              Thông báo khi có bệnh viện đăng ký mới
             </Label>
           </div>
           <div className="flex items-center gap-3">
@@ -212,12 +212,12 @@ export default function SettingsPage() {
               onCheckedChange={(v) => setNotifyPayment(v as boolean)}
             />
             <Label htmlFor="notify-payment" className="font-normal">
-              Thong bao khi co thanh toan moi
+              Thông báo khi có thanh toán mới
             </Label>
           </div>
           <Button size="sm">
             <Save className="mr-2 h-4 w-4" />
-            Luu cau hinh
+            Lưu cấu hình
           </Button>
         </CardContent>
       </Card>
@@ -225,24 +225,24 @@ export default function SettingsPage() {
       {/* System info */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Thong tin he thong</CardTitle>
+          <CardTitle className="text-base">Thông tin hệ thống</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid gap-4 md:grid-cols-2">
             <div>
-              <p className="text-sm text-muted-foreground">Phien ban</p>
-              <p className="font-medium">Hopita Tenant Admin v1.0.0</p>
+              <p className="text-sm text-muted-foreground">Phiên bản</p>
+              <p className="font-medium">Hopita Quản trị v1.0.0</p>
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Moi truong</p>
-              <p className="font-medium">Production</p>
+              <p className="text-sm text-muted-foreground">Môi trường</p>
+              <p className="font-medium">Sản xuất</p>
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Server</p>
+              <p className="text-sm text-muted-foreground">Máy chủ</p>
               <p className="font-medium">Next.js 16 + Vercel</p>
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Database</p>
+              <p className="text-sm text-muted-foreground">Cơ sở dữ liệu</p>
               <p className="font-medium">PostgreSQL 16</p>
             </div>
           </div>
@@ -260,24 +260,24 @@ export default function SettingsPage() {
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle>
-              {editingPlan ? "Chinh sua goi" : "Them goi moi"}
+              {editingPlan ? "Chỉnh sửa gói" : "Thêm gói mới"}
             </DialogTitle>
             <DialogDescription>
-              Nhap thong tin goi dich vu
+              Nhập thông tin gói dịch vụ
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>Ten goi</Label>
+              <Label>Tên gói</Label>
               <Input
                 value={formName}
                 onChange={(e) => setFormName(e.target.value)}
-                placeholder="VD: Premium"
+                placeholder="VD: Cao cấp"
               />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Max bac si</Label>
+                <Label>Tối đa bác sĩ</Label>
                 <Input
                   type="number"
                   value={formMaxDoctors}
@@ -285,7 +285,7 @@ export default function SettingsPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label>Max benh nhan</Label>
+                <Label>Tối đa bệnh nhân</Label>
                 <Input
                   type="number"
                   value={formMaxPatients}
@@ -294,7 +294,7 @@ export default function SettingsPage() {
               </div>
             </div>
             <div className="space-y-2">
-              <Label>Gia/thang (VND)</Label>
+              <Label>Giá/tháng (VND)</Label>
               <Input
                 type="number"
                 value={formPrice}
@@ -302,12 +302,12 @@ export default function SettingsPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label>Tinh nang (moi dong 1 tinh nang)</Label>
+              <Label>Tính năng (mỗi dòng 1 tính năng)</Label>
               <Textarea
                 value={formFeatures}
                 onChange={(e) => setFormFeatures(e.target.value)}
                 rows={4}
-                placeholder="Quan ly benh nhan&#10;Bao cao chi tiet"
+                placeholder="Quản lý bệnh nhân&#10;Báo cáo chi tiết"
               />
             </div>
           </div>
@@ -319,10 +319,10 @@ export default function SettingsPage() {
                 setEditingPlan(null);
               }}
             >
-              Huy
+              Hủy
             </Button>
             <Button onClick={handleSave} disabled={!formName}>
-              {editingPlan ? "Luu" : "Them"}
+              {editingPlan ? "Lưu" : "Thêm"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -332,17 +332,17 @@ export default function SettingsPage() {
       <Dialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Xac nhan xoa goi</DialogTitle>
+            <DialogTitle>Xác nhận xóa gói</DialogTitle>
             <DialogDescription>
-              Ban co chac chan muon xoa goi nay?
+              Bạn có chắc chắn muốn xóa gói này?
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setDeleteId(null)}>
-              Huy
+              Hủy
             </Button>
             <Button variant="destructive" onClick={handleDelete}>
-              Xoa
+              Xóa
             </Button>
           </DialogFooter>
         </DialogContent>

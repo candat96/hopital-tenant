@@ -33,7 +33,7 @@ export function Header({ onMenuClick }: HeaderProps) {
       <div className="relative flex-1 max-w-md">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
-          placeholder="Tim kiem tenant..."
+          placeholder="Tìm kiếm bệnh viện..."
           className="pl-9"
         />
       </div>
@@ -49,18 +49,18 @@ export function Header({ onMenuClick }: HeaderProps) {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-80">
-            <DropdownMenuLabel>Thong bao</DropdownMenuLabel>
+            <DropdownMenuLabel>Thông báo</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="flex flex-col items-start gap-1 cursor-pointer">
-              <span className="font-medium text-sm">Tenant sap het han</span>
+              <span className="font-medium text-sm">Bệnh viện sắp hết hạn</span>
               <span className="text-xs text-muted-foreground">
-                BV PHCN Ha Noi het han ngay 28/02/2026
+                BV PHCN Hà Nội hết hạn ngày 28/02/2026
               </span>
             </DropdownMenuItem>
             <DropdownMenuItem className="flex flex-col items-start gap-1 cursor-pointer">
-              <span className="font-medium text-sm">Tenant bi dinh chi</span>
+              <span className="font-medium text-sm">Bệnh viện bị đình chỉ</span>
               <span className="text-xs text-muted-foreground">
-                PK PHCN Nhi dong bi dinh chi do no phi
+                PK PHCN Nhi đồng bị đình chỉ do nợ phí
               </span>
             </DropdownMenuItem>
           </DropdownMenuContent>
@@ -78,13 +78,13 @@ export function Header({ onMenuClick }: HeaderProps) {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Tai khoan</DropdownMenuLabel>
+            <DropdownMenuLabel>Tài khoản</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Ho so ca nhan</DropdownMenuItem>
-            <DropdownMenuItem>Cai dat</DropdownMenuItem>
+            <DropdownMenuItem>Hồ sơ cá nhân</DropdownMenuItem>
+            <DropdownMenuItem>Cài đặt</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem className="text-destructive">
-              Dang xuat
+              Đăng xuất
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

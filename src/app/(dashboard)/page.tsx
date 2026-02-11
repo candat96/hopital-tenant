@@ -60,53 +60,53 @@ const lowUsageTenants = tenants.filter(
 export default function DashboardPage() {
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Dashboard</h1>
+      <h1 className="text-2xl font-bold">Tổng quan</h1>
 
       {/* Stat Cards */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Tong tenant
+              Tổng bệnh viện
             </CardTitle>
             <Building2 className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{tenants.length}</div>
-            <p className="text-xs text-muted-foreground">co so y te</p>
+            <p className="text-xs text-muted-foreground">cơ sở y tế</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Dang hoat dong
+              Đang hoạt động
             </CardTitle>
             <CheckCircle className="h-4 w-4 text-green-500" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{activeTenants.length}</div>
-            <p className="text-xs text-muted-foreground">tenant active</p>
+            <p className="text-xs text-muted-foreground">bệnh viện đang hoạt động</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Tam dung / Dinh chi
+              Tạm dừng / Đình chỉ
             </CardTitle>
             <PauseCircle className="h-4 w-4 text-yellow-500" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{pausedTenants.length}</div>
-            <p className="text-xs text-muted-foreground">tenant</p>
+            <p className="text-xs text-muted-foreground">bệnh viện</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Tong benh nhan
+              Tổng bệnh nhân
             </CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
@@ -114,7 +114,7 @@ export default function DashboardPage() {
             <div className="text-2xl font-bold">
               {formatNumber(totalPatients)}
             </div>
-            <p className="text-xs text-muted-foreground">toan he thong</p>
+            <p className="text-xs text-muted-foreground">toàn hệ thống</p>
           </CardContent>
         </Card>
       </div>
@@ -123,7 +123,7 @@ export default function DashboardPage() {
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Tenant moi theo thang</CardTitle>
+            <CardTitle className="text-base">Bệnh viện mới theo tháng</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={250}>
@@ -132,7 +132,7 @@ export default function DashboardPage() {
                 <XAxis dataKey="month" fontSize={12} />
                 <YAxis fontSize={12} />
                 <Tooltip />
-                <Bar dataKey="count" fill="#0D9488" radius={[4, 4, 0, 0]} name="Tenant moi" />
+                <Bar dataKey="count" fill="#0D9488" radius={[4, 4, 0, 0]} name="Bệnh viện mới" />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -140,7 +140,7 @@ export default function DashboardPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Doanh thu theo thang</CardTitle>
+            <CardTitle className="text-base">Doanh thu theo tháng</CardTitle>
           </CardHeader>
           <CardContent>
             <ResponsiveContainer width="100%" height={250}>
@@ -175,7 +175,7 @@ export default function DashboardPage() {
         <Card className="md:col-span-2">
           <CardHeader>
             <CardTitle className="text-base">
-              Top 5 tenant theo benh nhan
+              Top 5 bệnh viện theo bệnh nhân
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -183,10 +183,10 @@ export default function DashboardPage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>#</TableHead>
-                  <TableHead>Ten tenant</TableHead>
-                  <TableHead className="text-right">Benh nhan</TableHead>
-                  <TableHead className="text-right">Bac si</TableHead>
-                  <TableHead>Goi</TableHead>
+                  <TableHead>Tên bệnh viện</TableHead>
+                  <TableHead className="text-right">Bệnh nhân</TableHead>
+                  <TableHead className="text-right">Bác sĩ</TableHead>
+                  <TableHead>Gói</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -212,13 +212,13 @@ export default function DashboardPage() {
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
               <AlertTriangle className="h-4 w-4 text-yellow-500" />
-              Canh bao
+              Cảnh báo
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {expiringTenants.length > 0 && (
               <div>
-                <p className="text-sm font-medium mb-2">Sap het han</p>
+                <p className="text-sm font-medium mb-2">Sắp hết hạn</p>
                 {expiringTenants.map((t) => (
                   <div
                     key={t.id}
@@ -235,7 +235,7 @@ export default function DashboardPage() {
 
             {lowUsageTenants.length > 0 && (
               <div>
-                <p className="text-sm font-medium mb-2">Su dung thap</p>
+                <p className="text-sm font-medium mb-2">Sử dụng thấp</p>
                 {lowUsageTenants.map((t) => (
                   <div
                     key={t.id}
@@ -252,7 +252,7 @@ export default function DashboardPage() {
 
             {expiringTenants.length === 0 && lowUsageTenants.length === 0 && (
               <p className="text-sm text-muted-foreground">
-                Khong co canh bao nao
+                Không có cảnh báo nào
               </p>
             )}
           </CardContent>

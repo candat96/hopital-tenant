@@ -14,7 +14,7 @@ export default function AuthLayout({
             <h1 className="text-3xl font-bold tracking-tight">Hopita</h1>
           </div>
           <p className="text-teal-100 text-sm">
-            He thong quan tri tenant noi bo
+            Hệ thống quản trị bệnh viện nội bộ
           </p>
         </div>
         {children}

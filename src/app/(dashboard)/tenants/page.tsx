@@ -52,9 +52,9 @@ import { tenants as initialTenants, plans, formatCurrency } from "@/lib/mock-dat
 import { Tenant, TenantStatus } from "@/types";
 
 const statusLabel: Record<TenantStatus, string> = {
-  active: "Hoat dong",
-  paused: "Tam dung",
-  suspended: "Dinh chi",
+  active: "Hoạt động",
+  paused: "Tạm dừng",
+  suspended: "Đình chỉ",
 };
 
 const statusVariant: Record<TenantStatus, "default" | "secondary" | "destructive"> = {
@@ -145,41 +145,41 @@ export default function TenantsPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Quan ly Tenant</h1>
+        <h1 className="text-2xl font-bold">Quản lý bệnh viện</h1>
         <Dialog open={addOpen} onOpenChange={setAddOpen}>
           <DialogTrigger asChild>
             <Button>
               <Plus className="mr-2 h-4 w-4" />
-              Them tenant
+              Thêm bệnh viện
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-md">
             <DialogHeader>
-              <DialogTitle>Them tenant moi</DialogTitle>
+              <DialogTitle>Thêm bệnh viện mới</DialogTitle>
               <DialogDescription>
-                Nhap thong tin co so y te moi
+                Nhập thông tin cơ sở y tế mới
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label>Ten co so</Label>
+                <Label>Tên cơ sở</Label>
                 <Input
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
-                  placeholder="VD: Benh vien PHCN..."
+                  placeholder="VD: Bệnh viện PHCN..."
                 />
               </div>
               <div className="space-y-2">
-                <Label>Dia chi</Label>
+                <Label>Địa chỉ</Label>
                 <Textarea
                   value={newAddress}
                   onChange={(e) => setNewAddress(e.target.value)}
-                  placeholder="Nhap dia chi..."
+                  placeholder="Nhập địa chỉ..."
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Dien thoai</Label>
+                  <Label>Điện thoại</Label>
                   <Input
                     value={newPhone}
                     onChange={(e) => setNewPhone(e.target.value)}
@@ -197,7 +197,7 @@ export default function TenantsPage() {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label>Goi dich vu</Label>
+                <Label>Gói dịch vụ</Label>
                 <Select value={newPlanId} onValueChange={setNewPlanId}>
                   <SelectTrigger>
                     <SelectValue />
@@ -205,7 +205,7 @@ export default function TenantsPage() {
                   <SelectContent>
                     {plans.map((p) => (
                       <SelectItem key={p.id} value={p.id}>
-                        {p.name} - {formatCurrency(p.priceMonthly)}/thang
+                        {p.name} - {formatCurrency(p.priceMonthly)}/tháng
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -214,10 +214,10 @@ export default function TenantsPage() {
             </div>
             <DialogFooter>
               <Button variant="outline" onClick={() => setAddOpen(false)}>
-                Huy
+                Hủy
               </Button>
               <Button onClick={handleAdd} disabled={!newName || !newEmail}>
-                Them
+                Thêm
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -229,7 +229,7 @@ export default function TenantsPage() {
         <div className="relative flex-1 max-w-sm">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Tim kiem tenant..."
+            placeholder="Tìm kiếm bệnh viện..."
             className="pl-9"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -237,13 +237,13 @@ export default function TenantsPage() {
         </div>
         <Select value={statusFilter} onValueChange={setStatusFilter}>
           <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Trang thai" />
+            <SelectValue placeholder="Trạng thái" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">Tat ca</SelectItem>
-            <SelectItem value="active">Hoat dong</SelectItem>
-            <SelectItem value="paused">Tam dung</SelectItem>
-            <SelectItem value="suspended">Dinh chi</SelectItem>
+            <SelectItem value="all">Tất cả</SelectItem>
+            <SelectItem value="active">Hoạt động</SelectItem>
+            <SelectItem value="paused">Tạm dừng</SelectItem>
+            <SelectItem value="suspended">Đình chỉ</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -253,13 +253,13 @@ export default function TenantsPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Ten co so</TableHead>
-              <TableHead className="hidden md:table-cell">Dia chi</TableHead>
-              <TableHead className="text-right">Bac si</TableHead>
-              <TableHead className="text-right">Benh nhan</TableHead>
-              <TableHead>Goi</TableHead>
-              <TableHead>Trang thai</TableHead>
-              <TableHead className="hidden md:table-cell">Ngay tao</TableHead>
+              <TableHead>Tên cơ sở</TableHead>
+              <TableHead className="hidden md:table-cell">Địa chỉ</TableHead>
+              <TableHead className="text-right">Bác sĩ</TableHead>
+              <TableHead className="text-right">Bệnh nhân</TableHead>
+              <TableHead>Gói</TableHead>
+              <TableHead>Trạng thái</TableHead>
+              <TableHead className="hidden md:table-cell">Ngày tạo</TableHead>
               <TableHead className="w-10"></TableHead>
             </TableRow>
           </TableHeader>
@@ -296,7 +296,7 @@ export default function TenantsPage() {
                       <DropdownMenuItem asChild>
                         <Link href={`/tenants/${t.id}`}>
                           <Eye className="mr-2 h-4 w-4" />
-                          Xem chi tiet
+                          Xem chi tiết
                         </Link>
                       </DropdownMenuItem>
                       <DropdownMenuItem
@@ -305,12 +305,12 @@ export default function TenantsPage() {
                         {t.status === "active" ? (
                           <>
                             <Pause className="mr-2 h-4 w-4" />
-                            Tam dung
+                            Tạm dừng
                           </>
                         ) : (
                           <>
                             <Play className="mr-2 h-4 w-4" />
-                            Kich hoat lai
+                            Kích hoạt lại
                           </>
                         )}
                       </DropdownMenuItem>
@@ -320,7 +320,7 @@ export default function TenantsPage() {
                         onClick={() => setDeleteId(t.id)}
                       >
                         <Trash2 className="mr-2 h-4 w-4" />
-                        Xoa
+                        Xóa
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -330,7 +330,7 @@ export default function TenantsPage() {
             {filtered.length === 0 && (
               <TableRow>
                 <TableCell colSpan={8} className="text-center py-8 text-muted-foreground">
-                  Khong tim thay tenant nao
+                  Không tìm thấy bệnh viện nào
                 </TableCell>
               </TableRow>
             )}
@@ -342,18 +342,18 @@ export default function TenantsPage() {
       <Dialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Xac nhan xoa tenant</DialogTitle>
+            <DialogTitle>Xác nhận xóa bệnh viện</DialogTitle>
             <DialogDescription>
-              Ban co chac chan muon xoa tenant nay? Hanh dong nay khong the hoan
-              tac.
+              Bạn có chắc chắn muốn xóa bệnh viện này? Hành động này không thể hoàn
+              tác.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setDeleteId(null)}>
-              Huy
+              Hủy
             </Button>
             <Button variant="destructive" onClick={handleDelete}>
-              Xoa
+              Xóa
             </Button>
           </DialogFooter>
         </DialogContent>
